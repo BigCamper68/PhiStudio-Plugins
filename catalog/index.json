@@ -4,7 +4,7 @@
   "official": [
     {
       "repository": "BigCamper68/PhiStudio-Rust",
-      "revision": "4391cb10a891996b89ff4f3134c74a448ae3e190",
+      "revision": "6361c01dbaf2bde5f20d35e31b83b1572495cdc6",
       "directory": "plugins/studio-tools",
       "category": "Analysis",
       "sha256": "5bce2d5bfef8b74e13a2cf72deb4f2054c9c4ec9e69f1a0af2fd28bf3a6cac6d",
@@ -13,7 +13,7 @@
         "id": "studio.beat",
         "name": "Beat Analyzer",
         "version": "0.1.0",
-        "minimum_editor": ">=1.37.0",
+        "minimum_editor": ">=1.35.0",
         "description": "Find musical accents using the editor audio analysis and list timestamps and frequency bands.",
         "backend": {
           "kind": "wasm",
@@ -29,7 +29,7 @@
     },
     {
       "repository": "BigCamper68/PhiStudio-Rust",
-      "revision": "4391cb10a891996b89ff4f3134c74a448ae3e190",
+      "revision": "6361c01dbaf2bde5f20d35e31b83b1572495cdc6",
       "directory": "plugins/studio-tools",
       "category": "Analysis",
       "sha256": "5bce2d5bfef8b74e13a2cf72deb4f2054c9c4ec9e69f1a0af2fd28bf3a6cac6d",
@@ -38,7 +38,7 @@
         "id": "studio.difficulty",
         "name": "Difficulty Analyzer",
         "version": "0.1.0",
-        "minimum_editor": ">=1.37.0",
+        "minimum_editor": ">=1.35.0",
         "description": "Compare playable note counts in four-beat intervals on the active line.",
         "backend": {
           "kind": "wasm",
@@ -54,7 +54,7 @@
     },
     {
       "repository": "BigCamper68/PhiStudio-Rust",
-      "revision": "4391cb10a891996b89ff4f3134c74a448ae3e190",
+      "revision": "6361c01dbaf2bde5f20d35e31b83b1572495cdc6",
       "directory": "plugins/studio-tools",
       "category": "Generation",
       "sha256": "5bce2d5bfef8b74e13a2cf72deb4f2054c9c4ec9e69f1a0af2fd28bf3a6cac6d",
@@ -63,7 +63,7 @@
         "id": "studio.easing",
         "name": "Easing Lab",
         "version": "0.1.0",
-        "minimum_editor": ">=1.37.0",
+        "minimum_editor": ">=1.35.0",
         "description": "Draw a piecewise linear curve and sample it into four beats of Move X events.",
         "backend": {
           "kind": "wasm",
@@ -80,7 +80,7 @@
     },
     {
       "repository": "BigCamper68/PhiStudio-Rust",
-      "revision": "4391cb10a891996b89ff4f3134c74a448ae3e190",
+      "revision": "6361c01dbaf2bde5f20d35e31b83b1572495cdc6",
       "directory": "plugins/studio-tools",
       "category": "Analysis",
       "sha256": "5bce2d5bfef8b74e13a2cf72deb4f2054c9c4ec9e69f1a0af2fd28bf3a6cac6d",
@@ -89,7 +89,7 @@
         "id": "studio.hands",
         "name": "Hand Analyzer",
         "version": "0.1.0",
-        "minimum_editor": ">=1.37.0",
+        "minimum_editor": ">=1.35.0",
         "description": "Estimate rapid horizontal reaches and simultaneous notes using a two-finger model on one line.",
         "backend": {
           "kind": "wasm",
@@ -105,7 +105,7 @@
     },
     {
       "repository": "BigCamper68/PhiStudio-Rust",
-      "revision": "4391cb10a891996b89ff4f3134c74a448ae3e190",
+      "revision": "6361c01dbaf2bde5f20d35e31b83b1572495cdc6",
       "directory": "plugins/studio-tools",
       "category": "Maintenance",
       "sha256": "5bce2d5bfef8b74e13a2cf72deb4f2054c9c4ec9e69f1a0af2fd28bf3a6cac6d",
@@ -114,7 +114,7 @@
         "id": "studio.optimizer",
         "name": "Chart Optimizer",
         "version": "0.1.0",
-        "minimum_editor": ">=1.37.0",
+        "minimum_editor": ">=1.35.0",
         "description": "Preview removal of identical duplicate notes on the active line.",
         "backend": {
           "kind": "wasm",
@@ -131,7 +131,7 @@
     },
     {
       "repository": "BigCamper68/PhiStudio-Rust",
-      "revision": "4391cb10a891996b89ff4f3134c74a448ae3e190",
+      "revision": "6361c01dbaf2bde5f20d35e31b83b1572495cdc6",
       "directory": "plugins/studio-tools",
       "category": "Generation",
       "sha256": "5bce2d5bfef8b74e13a2cf72deb4f2054c9c4ec9e69f1a0af2fd28bf3a6cac6d",
@@ -140,7 +140,7 @@
         "id": "studio.particles",
         "name": "Particle Studio",
         "version": "0.1.0",
-        "minimum_editor": ">=1.37.0",
+        "minimum_editor": ">=1.35.0",
         "description": "Create a burst of decorative fake notes with varying speed and opacity.",
         "backend": {
           "kind": "wasm",
@@ -155,7 +155,7 @@
     },
     {
       "repository": "BigCamper68/PhiStudio-Rust",
-      "revision": "4391cb10a891996b89ff4f3134c74a448ae3e190",
+      "revision": "6361c01dbaf2bde5f20d35e31b83b1572495cdc6",
       "directory": "plugins/studio-tools",
       "category": "Generation",
       "sha256": "5bce2d5bfef8b74e13a2cf72deb4f2054c9c4ec9e69f1a0af2fd28bf3a6cac6d",
@@ -164,7 +164,7 @@
         "id": "studio.pattern",
         "name": "Pattern Studio",
         "version": "0.1.0",
-        "minimum_editor": ">=1.37.0",
+        "minimum_editor": ">=1.35.0",
         "description": "Create a wave of Tap notes at quarter-beat intervals on the current line.",
         "backend": {
           "kind": "wasm",

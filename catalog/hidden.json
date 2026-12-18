@@ -28,13 +28,13 @@
   },
   {
     "repository": "BigCamper68/PhiStudio-Rust",
-    "revision": "4391cb10a891996b89ff4f3134c74a448ae3e190",
+    "revision": "6361c01dbaf2bde5f20d35e31b83b1572495cdc6",
     "directory": "plugins/chart-linter",
     "category": "Maintenance",
     "sha256": "d592f2502a6c585d48ce3586b3751c8fc707b9ec5dbd0b23b28f8325902968c8",
     "manifest": {
       "api": 1,
-      "minimum_editor": ">=1.37.0",
+      "minimum_editor": ">=1.35.0",
       "id": "phistudio.chart-linter",
       "name": "Chart Linter",
       "version": "0.1.1",
@@ -61,7 +61,7 @@
   },
   {
     "repository": "BigCamper68/PhiStudio-Rust",
-    "revision": "4391cb10a891996b89ff4f3134c74a448ae3e190",
+    "revision": "6361c01dbaf2bde5f20d35e31b83b1572495cdc6",
     "directory": "plugins/studio-tools",
     "category": "Generation",
     "sha256": "5bce2d5bfef8b74e13a2cf72deb4f2054c9c4ec9e69f1a0af2fd28bf3a6cac6d",
@@ -70,7 +70,7 @@
       "id": "studio.image",
       "name": "Image to Chart",
       "version": "0.1.0",
-      "minimum_editor": ">=1.37.0",
+      "minimum_editor": ">=1.35.0",
       "description": "Convert a monochrome PBM image or a pixel grid into decorative notes.",
       "backend": {
         "kind": "wasm",
@@ -85,7 +85,7 @@
   },
   {
     "repository": "BigCamper68/PhiStudio-Rust",
-    "revision": "4391cb10a891996b89ff4f3134c74a448ae3e190",
+    "revision": "6361c01dbaf2bde5f20d35e31b83b1572495cdc6",
     "directory": "plugins/studio-tools",
     "category": "Generation",
     "sha256": "5bce2d5bfef8b74e13a2cf72deb4f2054c9c4ec9e69f1a0af2fd28bf3a6cac6d",
@@ -94,7 +94,7 @@
       "id": "studio.motion",
       "name": "Motion Designer",
       "version": "0.1.0",
-      "minimum_editor": ">=1.37.0",
+      "minimum_editor": ">=1.35.0",
       "description": "Write four beats of sinusoidal Move X events on the active layer.",
       "backend": {
         "kind": "wasm",
