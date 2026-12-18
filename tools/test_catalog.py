@@ -70,3 +70,42 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.act("publish")
         self.assertLess(catalog.precedence("1.0.0-rc.2"), catalog.precedence("1.0.0-rc.10"))
+
+    def test_hide_update_restore_keeps_identity_and_bytes(self):
+        self.act("publish")
+        original = self.index.read_bytes()
+        files = list(self.modules.iterdir())
+        self.act("hide")
+        self.assertEqual(json.loads(self.index.read_text())["plugins"], [])
+        self.assertEqual(files, list(self.modules.iterdir()))
+        self.assertEqual(files[0].read_bytes(), self.module)
+        for command in ["publish", "hide"]:
+            with self.assertRaises(SystemExit):
+                self.act(command)
+        self.act("restore")
+        self.assertEqual(original, self.index.read_bytes())
+        self.act("hide")
+        self.module = b"updated"
+        self.manifest["version"] = "1.1.0"
+        self.act("update")
+        self.assertEqual(json.loads(self.index.read_text())["plugins"], [])
+        self.act("restore")
+        self.assertEqual(json.loads(self.index.read_text())["plugins"][0]["manifest"], self.manifest)
+        with self.assertRaises(SystemExit):
+            self.act("restore")
+
+    def test_official_ids_and_hidden_module_references(self):
+        self.manifest["id"] = "studio.hands"
+        with self.assertRaisesRegex(SystemExit, "Reserved"):
+            self.act("publish")
+        with patch.object(catalog, "studio_package", return_value=(self.manifest, "Analysis", self.module)):
+            self.act("publish", catalog.EDITOR_REPO)
+        self.assertEqual(len(json.loads(self.index.read_text())["official"]), 1)
+        self.act("hide")
+        self.manifest["id"] = "author.tool"
+        self.act("publish")
+        self.act("remove")
+        self.assertEqual(len(list(self.modules.iterdir())), 1)
+        self.manifest["id"] = "studio.hands"
+        self.act("restore")
+        self.assertEqual(len(json.loads(self.index.read_text())["official"]), 1)

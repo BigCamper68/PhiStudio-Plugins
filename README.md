@@ -23,13 +23,16 @@ Open [Actions → Manage plugins](https://github.com/BigCamper68/PhiStudio-Plugi
 | --- | --- | --- |
 | `publish` | ID, repository, commit SHA, package directory if needed, category | Adds a new listing |
 | `update` | Same fields with the new reviewed commit | Replaces the matching listing |
-| `remove` | Plugin ID only | Withdraws the listing |
+| `hide` | Plugin ID only | Moves the listing out of the editor catalog |
+| `restore` | Plugin ID only | Returns the stored listing to the catalog |
 
 Leave **Validate and show changes without publishing** checked for a preview. Look at the run summary for the changed files, version and module SHA-256. To apply, run again with the same inputs and clear that checkbox. The workflow checks the package using a pinned PhiStudio SDK and commits the snapshot to `main` as GitHub Actions with the moderator's username in the commit message. No personal token or application rebuild is needed. If another moderator publishes first, refresh and rerun against the latest commit.
 
 Normally leave the optional mirror field blank. For a moderator-built module, first commit the reviewed binary to `catalog/modules/<lowercase-sha256>.wasm` and enter its 64-character digest there. This substitutes only the binary. The manifest and README always come from the specified upstream commit.
 
-GitHub may cache files briefly. Updates and removals clean up modules once no active entry references them. Withdrawal does not uninstall existing copies. A cached list can persist until the next successful refresh.
+Hidden entries remain in [hidden.json](catalog/hidden.json) with their IDs reserved, module files and reviewed metadata intact. You can update a hidden entry without making it visible. Restoring needs no new submission. Hiding affects discovery after the next successful refresh. It leaves installed copies alone and files remain public on GitHub. GitHub may cache the old list briefly.
+
+The live index has two sections. `plugins` contains community submissions and `official` contains the ten packages previously bundled with PhiStudio. Older editors ignore the official section and continue to show their bundled copies. For an official update, enter the ID, `BigCamper68/PhiStudio-Rust` and the reviewed editor commit. The workflow locates the release module, manifest, README and category automatically. The nine Studio Tools share a module but each ID has independent visibility and permissions.
 
 ## Maintenance
 
