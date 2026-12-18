@@ -27,7 +27,7 @@ on:
         options: [Other, Analysis, Generation, Maintenance]
         default: Other
       mirror:
-        description: Optional SHA-256 of a moderator rebuild already in catalog/modules
+        description: Optional SHA-256 of an existing module
         type: string
       dry_run:
         description: Validate and show changes without publishing

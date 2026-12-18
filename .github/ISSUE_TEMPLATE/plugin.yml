@@ -1,5 +1,5 @@
 name: Submit or update a plugin
-description: Request a moderator review of a public Wasm package
+description: Submit a public Wasm package to the PhiStudio catalog
 title: "[Catalog] "
 body:
   - type: markdown
