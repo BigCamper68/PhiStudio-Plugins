@@ -25,5 +25,38 @@
       ]
     },
     "readme": "# Portable note statistics and service example\n\nThis extension reads the active line in bounded pages through `host/document`\nand calls its own versioned `histogram` service for each page. Its panel shows\nthe result. No whole-chart snapshot, document edit, OS import or editor library\nis needed. A changed project/revision aborts the scan with a normal error.\n\nBuild from the repository root:\n\n```sh\ncargo build --manifest-path examples/plugins/note-statistics/Cargo.toml --target wasm32-unknown-unknown --release --locked\ncp examples/plugins/note-statistics/target/wasm32-unknown-unknown/release/phistudio_example_note_statistics.wasm examples/plugins/note-statistics/plugin.wasm\n```\n\nInstall the directory (or a ZIP of its contents) from the plugin manager, enable\nit, open its panel from Windows and press **Count notes on active line**. The editor's existing Tools are\nindependent of this extension.\n\nAnother plugin can reuse the service by declaring a dependency on\n`example.note-statistics` version `^0.1` and requesting service `histogram`\nversion `^1`, method `count`, with a source-note array as arguments. A successful\nresult contains `counts`: `[other, tap, hold, flick, drag]`.\n\nAfter building both example modules, run their actual editor panels headlessly:\n\n```sh\ncargo test -p phistudio-app --lib compiled_wasm_ --locked -- --ignored\n```\n"
+  },
+  {
+    "repository": "BigCamper68/PhiStudio-Rust",
+    "revision": "4391cb10a891996b89ff4f3134c74a448ae3e190",
+    "directory": "plugins/chart-linter",
+    "category": "Maintenance",
+    "sha256": "d592f2502a6c585d48ce3586b3751c8fc707b9ec5dbd0b23b28f8325902968c8",
+    "manifest": {
+      "api": 1,
+      "minimum_editor": ">=1.37.0",
+      "id": "phistudio.chart-linter",
+      "name": "Chart Linter",
+      "version": "0.1.1",
+      "description": "Inspect chart structure, timing, resources and playback readability without changing chart data.",
+      "authors": [
+        "PhiStudio contributors"
+      ],
+      "backend": {
+        "kind": "wasm",
+        "entry": "plugin.wasm"
+      },
+      "capabilities": [
+        "document_read",
+        "project_read",
+        "document_edit",
+        "editor_control",
+        "long_running",
+        "preview",
+        "services",
+        "ui"
+      ]
+    },
+    "readme": "# Chart Linter\n\nAn external Wasm plugin for PhiStudio-Rust. Its rules follow the built-in chart\ndiagnostics in rpe-next; the functional reference is pinned in [REFERENCE.md](REFERENCE.md).\nIt uses the public SDK and does not replace any built-in editor tools.\n\n## Install and use\n\nUse the PhiStudio build supplied with this plugin: it includes the document\nprojection, project metadata, object navigation and native inspection services.\nEarlier builds of the draft API may not recognize the `long_running` capability.\n\nOpen **Projects → Plugins → Catalog**, install **Chart Linter**, review its\npermissions and enable it. You can also import the ZIP manually. In the editor, open **File → Chart Linter**.\nEnable and Reload keep plugin windows closed. The loader only installs,\nenables/disables, reloads and removes plugins.\n\n- **Basic scan** checks notes, event tracks, BPM, parent chains, distance\n  controls, initial track values, easing, music bounds, resources, Noise Fields,\n  shader metadata and compatibility with RPE/Phira.\n- **Deep scan** also checks native note positions, zero width, consecutive\n  visibility over the final 300 ms, Flick/Drag-to-Tap timing and indirect\n  JSON/GLSL resource references. It runs explicitly and can be canceled.\n- Filter results by severity, object type and text; informational results can\n  be hidden. Each page shows 20 issues. Totals include issues beyond the retained\n  report limit.\n- **Locate** selects the source object, switches its line/track and seeks near\n  its beat. **Remove…** asks for confirmation and creates one ordinary editor\n  Undo step. Scanning does not change the document or its history.\n\nChart edits, project replacement, asset changes, preview configuration changes\nand plugin reloads invalidate results. Selection and cursor changes alone do not\ninvalidate a report. Late replies after cancellation are ignored; open resource\nhandles are closed.\n\n## Engine differences and limits\n\nDeep geometry uses the original parsed prpr animations, transforms, distance\ncontrols and visibility, before arbitrary shader post-processing. It does not\nexecute rpe-next's JavaScript validators or spatial-camera mod. Foreign global\nschemas and missing/version-mismatched providers are reported. Custom curve\nmetadata is retained and reported; the native engine determines playback.\nOriginal prpr currently ignores `bpmfactor`, so timing checks follow its playback\nand report non-default factors. Missing audio has no invented duration limit.\n\nThe UI is currently English. GPU validation with Mesa does not replace checks\non a physical Android device.\n\nWork is bounded: 40,000 service queries, 500,000 note/event objects, 20,000 lines,\n1,024 event layers per line, 10,000 BPM entries, 20,000 resource entries/references\nwith 8 MiB path/reference budgets, and 4 MiB per indirect resource. The report\nretains at most 10,000 rows / 8 MiB. Native queries cap parent depth at 64 and\nadapt their sample batches to the host's work budget. Limits or unavailable\nchecks produce an explicitly incomplete report.\n\n## Build and verify\n\nFrom the repository root, with `wasm32-unknown-unknown` installed:\n\n```sh\ncargo test --manifest-path plugins/chart-linter/Cargo.toml --locked\ncargo clippy --manifest-path plugins/chart-linter/Cargo.toml --all-targets --locked -- -D warnings\npython3 plugins/chart-linter/package.py\ncargo test -p phistudio-app --lib compiled_chart_linter --locked -- --ignored\ncargo build -p phistudio-app --example chart-linter-probe --locked\nxvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 target/debug/examples/chart-linter-probe artifacts/checks/chart-linter\n```\n\nThe packager writes `plugin.wasm` and `artifacts/plugins/chart-linter-0.1.1.zip`.\nThe integration checks use the installed module, actual egui panel, scoped host\nservices, real project files, source navigation, cancellation and editor Undo.\nThe graphics probe compares inspection coordinates with original GPU picking,\nincluding below-line notes and parent transforms, and exercises the compiled\nWasm deep scan against the native preview.\n\nSource: `src/lib.rs` owns plugin lifecycle/actions, `scan.rs` the paginated\npipeline, `scan/auxiliary.rs` extension metadata, `lint.rs` diagnostic rules,\n`resources.rs` resource resolution and `ui.rs` the declarative panel.\n\nLicensed under GPL-3.0-only, as in the repository's `LICENSE`. No rpe-next code\nor assets are included.\n\nUse **Tools → Plugins → Chart Linter** to dock the report. With a completed\nscan, **Preview removal of flagged objects** proposes removal of all retained\nremovable array entries, including hidden results. Review before applying.\nRepeated issue paths are removed once and array indices are processed in\ndescending order. Individual Locate and Remove actions remain available.\n"
   }
 ]
