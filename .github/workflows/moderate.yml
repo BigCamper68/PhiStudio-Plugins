@@ -1,0 +1,86 @@
+name: Manage plugins
+run-name: ${{ inputs.dry_run && 'Preview' || 'Apply' }} · ${{ inputs.operation }} · ${{ inputs.plugin_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Catalog action
+        type: choice
+        options: [publish, update, remove]
+        required: true
+      plugin_id:
+        description: Exact plugin ID (only field needed for removal)
+        type: string
+        required: true
+      repository:
+        description: Public GitHub repository (owner/name or URL)
+        type: string
+      revision:
+        description: Reviewed commit (full 40-character SHA)
+        type: string
+      directory:
+        description: Package subdirectory (empty for repository root)
+        type: string
+      category:
+        description: Plugin category
+        type: choice
+        options: [Other, Analysis, Generation, Maintenance]
+        default: Other
+      mirror:
+        description: Optional SHA-256 of a moderator rebuild already in catalog/modules
+        type: string
+      dry_run:
+        description: Validate and show changes without publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  moderate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/editor
+      - name: Validate and stage reviewed package
+        env:
+          OPERATION: ${{ inputs.operation }}
+          PLUGIN_ID: ${{ inputs.plugin_id }}
+          REPO: ${{ inputs.repository }}
+          REVISION: ${{ inputs.revision }}
+          DIRECTORY: ${{ inputs.directory }}
+          CATEGORY: ${{ inputs.category }}
+          MIRROR: ${{ inputs.mirror }}
+        run: |
+          python3 tools/catalog.py "$OPERATION" --id="$PLUGIN_ID" --repository="$REPO" \
+            --revision="$REVISION" --directory="$DIRECTORY" --category="$CATEGORY" --mirror="$MIRROR"
+          git add -A -- catalog/
+          git diff --cached --stat
+          {
+            echo '### Catalog changes'
+            echo '~~~'
+            git diff --cached --stat
+            echo '~~~'
+            jq -r --arg id "$PLUGIN_ID" '.plugins[] | select(.manifest.id==$id) |
+              "Version `\(.manifest.version)` · SHA-256 `\(.sha256)`"' catalog/index.json
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish to main
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPERATION: ${{ inputs.operation }}
+          PLUGIN_ID: ${{ inputs.plugin_id }}
+        run: |
+          if git diff --cached --quiet; then
+            echo "Catalog is already current"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Catalog $OPERATION $PLUGIN_ID" -m "Reviewed by @$GITHUB_ACTOR"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/main

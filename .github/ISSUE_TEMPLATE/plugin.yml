@@ -1,0 +1,59 @@
+name: Submit or update a plugin
+description: Request a moderator review of a public Wasm package
+title: "[Catalog] "
+body:
+  - type: markdown
+    attributes:
+      value: Read the [submission guide](https://github.com/BigCamper68/PhiStudio-Plugins#submit-a-plugin) first. Do not include passwords or tokens.
+  - type: dropdown
+    id: operation
+    attributes:
+      label: Request
+      options:
+        - New plugin
+        - Update
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin ID
+      placeholder: author.plugin
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Public GitHub repository
+      placeholder: https://github.com/owner/repository
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Full commit SHA (40 characters)
+    validations:
+      required: true
+  - type: input
+    id: directory
+    attributes:
+      label: Package subdirectory (leave empty for repository root)
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [Analysis, Generation, Maintenance, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: build
+    attributes:
+      label: Reproducible build steps and redistribution license
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Requested permissions, reasons and changes since the last version
+    validations:
+      required: true

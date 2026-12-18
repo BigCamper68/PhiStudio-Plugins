@@ -1,0 +1,13 @@
+name: Prepare the PhiStudio package validator
+description: Use a reviewed editor revision for the SDK and bundled ID list.
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: BigCamper68/PhiStudio-Rust
+        ref: aff6fd0872f51a5adc5774bd7619c62653eada26
+        path: _editor
+        persist-credentials: false
+    - shell: bash
+      run: rustup update stable --no-self-update
